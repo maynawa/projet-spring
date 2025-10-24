@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Offre.
+    -->
+    <changeSet id="20250803154131-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="entreprise_id"
+                                 baseTableName="offre"
+                                 constraintName="fk_offre__entreprise_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="entreprise"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="offre_id"
+                                 baseTableName="rel_offre__domaines"
+                                 constraintName="fk_rel_offre__domaines__offre_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="offre"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="domaines_id"
+                                 baseTableName="rel_offre__domaines"
+                                 constraintName="fk_rel_offre__domaines__domaines_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="domaine"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="offre_id"
+                                 baseTableName="rel_offre__secteurs"
+                                 constraintName="fk_rel_offre__secteurs__offre_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="offre"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="secteurs_id"
+                                 baseTableName="rel_offre__secteurs"
+                                 constraintName="fk_rel_offre__secteurs__secteurs_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="secteur"
+                                 />
+    </changeSet>
+</databaseChangeLog>

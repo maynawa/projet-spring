@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Entreprise.
+    -->
+    <changeSet id="20250803154128-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="entreprise_id"
+                                 baseTableName="rel_entreprise__domaines"
+                                 constraintName="fk_rel_entreprise__domaines__entreprise_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="entreprise"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="domaines_id"
+                                 baseTableName="rel_entreprise__domaines"
+                                 constraintName="fk_rel_entreprise__domaines__domaines_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="domaine"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="entreprise_id"
+                                 baseTableName="rel_entreprise__secteurs"
+                                 constraintName="fk_rel_entreprise__secteurs__entreprise_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="entreprise"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="secteurs_id"
+                                 baseTableName="rel_entreprise__secteurs"
+                                 constraintName="fk_rel_entreprise__secteurs__secteurs_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="secteur"
+                                 />
+    </changeSet>
+</databaseChangeLog>

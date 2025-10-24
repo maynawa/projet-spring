@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (secteur(); as secteurRef) {
+      <div>
+        <h2 data-cy="secteurDetailsHeading"><span jhiTranslate="employmentApp.secteur.detail.title">Secteur</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ secteurRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.secteur.nom">Nom</span></dt>
+          <dd>
+            <span>{{ secteurRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.secteur.entreprises">Entreprises</span></dt>
+          <dd>
+            @for (entreprises of secteurRef.entreprises; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/entreprise', entreprises.id, 'view']">{{ entreprises?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="employmentApp.secteur.offres">Offres</span></dt>
+          <dd>
+            @for (offres of secteurRef.offres; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/offre', offres.id, 'view']">{{ offres?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/secteur', secteurRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

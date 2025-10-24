@@ -1,0 +1,210 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-offre-heading" data-cy="OffreCreateUpdateHeading" jhiTranslate="employmentApp.offre.home.createOrEditLabel">
+        Créer ou éditer un Offre
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="employmentApp.offre.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let titreRef = editForm.get('titre')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_titre" jhiTranslate="employmentApp.offre.titre">Titre</label>
+          <input type="text" class="form-control" name="titre" id="field_titre" data-cy="titre" formControlName="titre" />
+          @if (titreRef.invalid && (titreRef.dirty || titreRef.touched)) {
+            <div>
+              @if (editForm.get('titre')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_photo" jhiTranslate="employmentApp.offre.photo">Photo</label>
+          <input type="text" class="form-control" name="photo" id="field_photo" data-cy="photo" formControlName="photo" />
+        </div>
+
+        @let contratRef = editForm.get('contrat')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_contrat" jhiTranslate="employmentApp.offre.contrat">Contrat</label>
+          <select class="form-control" name="contrat" formControlName="contrat" id="field_contrat" data-cy="contrat">
+            <option [ngValue]="null">{{ 'employmentApp.TypeContrat.null' | translate }}</option>
+            @for (typeContrat of typeContratValues; track $index) {
+              <option [value]="typeContrat">{{ 'employmentApp.TypeContrat.' + typeContrat | translate }}</option>
+            }
+          </select>
+          @if (contratRef.invalid && (contratRef.dirty || contratRef.touched)) {
+            <div>
+              @if (editForm.get('contrat')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_niveauEtude" jhiTranslate="employmentApp.offre.niveauEtude">Niveau Etude</label>
+          <select class="form-control" name="niveauEtude" formControlName="niveauEtude" id="field_niveauEtude" data-cy="niveauEtude">
+            <option [ngValue]="null">{{ 'employmentApp.NiveauEtude.null' | translate }}</option>
+            @for (niveauEtude of niveauEtudeValues; track $index) {
+              <option [value]="niveauEtude">{{ 'employmentApp.NiveauEtude.' + niveauEtude | translate }}</option>
+            }
+          </select>
+        </div>
+
+        @let datePublicationRef = editForm.get('datePublication')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_datePublication" jhiTranslate="employmentApp.offre.datePublication">Date Publication</label>
+          <div class="input-group">
+            <input
+              id="field_datePublication"
+              data-cy="datePublication"
+              type="text"
+              class="form-control"
+              name="datePublication"
+              ngbDatepicker
+              #datePublicationDp="ngbDatepicker"
+              formControlName="datePublication"
+            />
+            <button type="button" class="btn btn-secondary" (click)="datePublicationDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+          @if (datePublicationRef.invalid && (datePublicationRef.dirty || datePublicationRef.touched)) {
+            <div>
+              @if (editForm.get('datePublication')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let dateExpirationRef = editForm.get('dateExpiration')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_dateExpiration" jhiTranslate="employmentApp.offre.dateExpiration">Date Expiration</label>
+          <div class="input-group">
+            <input
+              id="field_dateExpiration"
+              data-cy="dateExpiration"
+              type="text"
+              class="form-control"
+              name="dateExpiration"
+              ngbDatepicker
+              #dateExpirationDp="ngbDatepicker"
+              formControlName="dateExpiration"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateExpirationDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+          @if (dateExpirationRef.invalid && (dateExpirationRef.dirty || dateExpirationRef.touched)) {
+            <div>
+              @if (editForm.get('dateExpiration')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_entreprise" jhiTranslate="employmentApp.offre.entreprise">Entreprise</label>
+          <select
+            class="form-control"
+            id="field_entreprise"
+            data-cy="entreprise"
+            name="entreprise"
+            formControlName="entreprise"
+            [compareWith]="compareEntreprise"
+          >
+            @if (editForm.get(['entreprise'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (entrepriseOption of entreprisesSharedCollection; track $index) {
+              <option [ngValue]="entrepriseOption">{{ entrepriseOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['entreprise'])!.invalid && (editForm.get(['entreprise'])!.dirty || editForm.get(['entreprise'])!.touched)) {
+          <div>
+            @if (editForm.get(['entreprise'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label for="field_domaines" jhiTranslate="employmentApp.offre.domaines">Domaines</label>
+          <select
+            class="form-control"
+            id="field_domaines"
+            data-cy="domaines"
+            multiple
+            name="domaines"
+            formControlName="domaines"
+            [compareWith]="compareDomaine"
+          >
+            @for (domaineOption of domainesSharedCollection; track $index) {
+              <option [ngValue]="domaineOption">{{ domaineOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['domaines'])!.invalid && (editForm.get(['domaines'])!.dirty || editForm.get(['domaines'])!.touched)) {
+          <div>
+            @if (editForm.get(['domaines'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label for="field_secteurs" jhiTranslate="employmentApp.offre.secteurs">Secteurs</label>
+          <select
+            class="form-control"
+            id="field_secteurs"
+            data-cy="secteurs"
+            multiple
+            name="secteurs"
+            formControlName="secteurs"
+            [compareWith]="compareSecteur"
+          >
+            @for (secteurOption of secteursSharedCollection; track $index) {
+              <option [ngValue]="secteurOption">{{ secteurOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['secteurs'])!.invalid && (editForm.get(['secteurs'])!.dirty || editForm.get(['secteurs'])!.touched)) {
+          <div>
+            @if (editForm.get(['secteurs'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

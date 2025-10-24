@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (candidat(); as candidatRef) {
+      <div>
+        <h2 data-cy="candidatDetailsHeading"><span jhiTranslate="employmentApp.candidat.detail.title">Candidat</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ candidatRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.prenom">Prenom</span></dt>
+          <dd>
+            <span>{{ candidatRef.prenom }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.nom">Nom</span></dt>
+          <dd>
+            <span>{{ candidatRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ candidatRef.telephone }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.email">Email</span></dt>
+          <dd>
+            <span>{{ candidatRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.motDePasse">Mot De Passe</span></dt>
+          <dd>
+            <span>{{ candidatRef.motDePasse }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.candidat.role">Role</span></dt>
+          <dd>
+            <span [jhiTranslate]="'employmentApp.Role.' + (candidatRef.role ?? 'null')">{{
+              { null: '', ADMIN: 'ADMIN', CANDIDAT: 'CANDIDAT', ENTREPRISE: 'ENTREPRISE' }[candidatRef.role ?? 'null']
+            }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/candidat', candidatRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

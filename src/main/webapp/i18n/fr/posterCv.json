@@ -1,0 +1,27 @@
+{
+  "employmentApp": {
+    "posterCv": {
+      "home": {
+        "title": "PosterCvs",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Poster Cv",
+        "createOrEditLabel": "Créer ou éditer un Poster Cv",
+        "notFound": "Aucun Poster Cv trouvé"
+      },
+      "created": "Un nouveau Poster Cv a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Poster Cv avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Poster Cv avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Poster Cv {{ id }} ?"
+      },
+      "detail": {
+        "title": "Poster Cv"
+      },
+      "id": "ID",
+      "cv": "Cv",
+      "lettreMotivation": "Lettre Motivation",
+      "domaine": "Domaine",
+      "candidat": "Candidat"
+    }
+  }
+}

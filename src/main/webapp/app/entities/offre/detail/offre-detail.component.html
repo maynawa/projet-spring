@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (offre(); as offreRef) {
+      <div>
+        <h2 data-cy="offreDetailsHeading"><span jhiTranslate="employmentApp.offre.detail.title">Offre</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ offreRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.titre">Titre</span></dt>
+          <dd>
+            <span>{{ offreRef.titre }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.photo">Photo</span></dt>
+          <dd>
+            <span>{{ offreRef.photo }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.contrat">Contrat</span></dt>
+          <dd>
+            <span [jhiTranslate]="'employmentApp.TypeContrat.' + (offreRef.contrat ?? 'null')">{{
+              { null: '', STAGE: 'STAGE', CDD: 'CDD', CDI: 'CDI' }[offreRef.contrat ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.niveauEtude">Niveau Etude</span></dt>
+          <dd>
+            <span [jhiTranslate]="'employmentApp.NiveauEtude.' + (offreRef.niveauEtude ?? 'null')">{{
+              { null: '', BAC: 'BAC', LICENCE: 'LICENCE', MASTER: 'MASTER', DOCTORAT: 'DOCTORAT' }[offreRef.niveauEtude ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.datePublication">Date Publication</span></dt>
+          <dd>
+            <span>{{ offreRef.datePublication | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.dateExpiration">Date Expiration</span></dt>
+          <dd>
+            <span>{{ offreRef.dateExpiration | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.entreprise">Entreprise</span></dt>
+          <dd>
+            @if (offre()!.entreprise) {
+              <div>
+                <a [routerLink]="['/entreprise', offre()!.entreprise?.id, 'view']">{{ offreRef.entreprise?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.domaines">Domaines</span></dt>
+          <dd>
+            @for (domaines of offreRef.domaines; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/domaine', domaines.id, 'view']">{{ domaines?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="employmentApp.offre.secteurs">Secteurs</span></dt>
+          <dd>
+            @for (secteurs of offreRef.secteurs; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/secteur', secteurs.id, 'view']">{{ secteurs?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/offre', offreRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

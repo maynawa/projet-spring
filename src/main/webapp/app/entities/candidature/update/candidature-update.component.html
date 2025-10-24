@@ -1,0 +1,159 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-candidature-heading"
+        data-cy="CandidatureCreateUpdateHeading"
+        jhiTranslate="employmentApp.candidature.home.createOrEditLabel"
+      >
+        Créer ou éditer un Candidature
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="employmentApp.candidature.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let cvRef = editForm.get('cv')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_cv" jhiTranslate="employmentApp.candidature.cv">Cv</label>
+          <input type="text" class="form-control" name="cv" id="field_cv" data-cy="cv" formControlName="cv" />
+          @if (cvRef.invalid && (cvRef.dirty || cvRef.touched)) {
+            <div>
+              @if (editForm.get('cv')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lettreMotivation" jhiTranslate="employmentApp.candidature.lettreMotivation"
+            >Lettre Motivation</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="lettreMotivation"
+            id="field_lettreMotivation"
+            data-cy="lettreMotivation"
+            formControlName="lettreMotivation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateCandidature" jhiTranslate="employmentApp.candidature.dateCandidature"
+            >Date Candidature</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dateCandidature"
+              data-cy="dateCandidature"
+              type="text"
+              class="form-control"
+              name="dateCandidature"
+              ngbDatepicker
+              #dateCandidatureDp="ngbDatepicker"
+              formControlName="dateCandidature"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateCandidatureDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_offre" jhiTranslate="employmentApp.candidature.offre">Offre</label>
+          <select class="form-control" id="field_offre" data-cy="offre" name="offre" formControlName="offre" [compareWith]="compareOffre">
+            @if (editForm.get(['offre'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (offreOption of offresSharedCollection; track $index) {
+              <option [ngValue]="offreOption">{{ offreOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['offre'])!.invalid && (editForm.get(['offre'])!.dirty || editForm.get(['offre'])!.touched)) {
+          <div>
+            @if (editForm.get(['offre'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_candidat" jhiTranslate="employmentApp.candidature.candidat">Candidat</label>
+          <select
+            class="form-control"
+            id="field_candidat"
+            data-cy="candidat"
+            name="candidat"
+            formControlName="candidat"
+            [compareWith]="compareCandidat"
+          >
+            @if (editForm.get(['candidat'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (candidatOption of candidatsSharedCollection; track $index) {
+              <option [ngValue]="candidatOption">{{ candidatOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['candidat'])!.invalid && (editForm.get(['candidat'])!.dirty || editForm.get(['candidat'])!.touched)) {
+          <div>
+            @if (editForm.get(['candidat'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_entreprise" jhiTranslate="employmentApp.candidature.entreprise">Entreprise</label>
+          <select
+            class="form-control"
+            id="field_entreprise"
+            data-cy="entreprise"
+            name="entreprise"
+            formControlName="entreprise"
+            [compareWith]="compareEntreprise"
+          >
+            @if (editForm.get(['entreprise'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (entrepriseOption of entreprisesSharedCollection; track $index) {
+              <option [ngValue]="entrepriseOption">{{ entrepriseOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['entreprise'])!.invalid && (editForm.get(['entreprise'])!.dirty || editForm.get(['entreprise'])!.touched)) {
+          <div>
+            @if (editForm.get(['entreprise'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

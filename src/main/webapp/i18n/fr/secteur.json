@@ -1,0 +1,26 @@
+{
+  "employmentApp": {
+    "secteur": {
+      "home": {
+        "title": "Secteurs",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Secteur",
+        "createOrEditLabel": "Créer ou éditer un Secteur",
+        "notFound": "Aucun Secteur trouvé"
+      },
+      "created": "Un nouveau Secteur a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Secteur avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Secteur avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Secteur {{ id }} ?"
+      },
+      "detail": {
+        "title": "Secteur"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "entreprises": "Entreprises",
+      "offres": "Offres"
+    }
+  }
+}

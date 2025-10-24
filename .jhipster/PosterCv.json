@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20250803154132"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cv",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lettreMotivation",
+      "fieldType": "String"
+    }
+  ],
+  "name": "PosterCv",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "domaine",
+      "otherEntityRelationshipName": "postes",
+      "relationshipName": "domaine",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "candidat",
+      "otherEntityRelationshipName": "cvPostes",
+      "relationshipName": "candidat",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,118 @@
+<div>
+  <h2 id="page-heading" data-cy="PosterCvHeading">
+    <span jhiTranslate="employmentApp.posterCv.home.title">PosterCvs</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="employmentApp.posterCv.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-poster-cv"
+        [routerLink]="['/poster-cv/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="employmentApp.posterCv.home.createLabel">Créer un nouveau Poster Cv</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (posterCvs().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="employmentApp.posterCv.home.notFound">Aucun Poster Cv trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cv">
+              <div class="d-flex">
+                <span jhiTranslate="employmentApp.posterCv.cv">Cv</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lettreMotivation">
+              <div class="d-flex">
+                <span jhiTranslate="employmentApp.posterCv.lettreMotivation">Lettre Motivation</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="domaine.id">
+              <div class="d-flex">
+                <span jhiTranslate="employmentApp.posterCv.domaine">Domaine</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="candidat.id">
+              <div class="d-flex">
+                <span jhiTranslate="employmentApp.posterCv.candidat">Candidat</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (posterCv of posterCvs(); track trackId(posterCv)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/poster-cv', posterCv.id, 'view']">{{ posterCv.id }}</a>
+              </td>
+              <td>{{ posterCv.cv }}</td>
+              <td>{{ posterCv.lettreMotivation }}</td>
+              <td>
+                @if (posterCv.domaine) {
+                  <div>
+                    <a [routerLink]="['/domaine', posterCv.domaine.id, 'view']">{{ posterCv.domaine.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (posterCv.candidat) {
+                  <div>
+                    <a [routerLink]="['/candidat', posterCv.candidat.id, 'view']">{{ posterCv.candidat.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/poster-cv', posterCv.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a [routerLink]="['/poster-cv', posterCv.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(posterCv)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

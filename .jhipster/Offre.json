@@ -1,0 +1,76 @@
+{
+  "annotations": {
+    "changelogDate": "20250803154131"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "titre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "photo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "contrat",
+      "fieldType": "TypeContrat",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "STAGE,CDD,CDI"
+    },
+    {
+      "fieldName": "niveauEtude",
+      "fieldType": "NiveauEtude",
+      "fieldValues": "BAC,LICENCE,MASTER,DOCTORAT"
+    },
+    {
+      "fieldName": "datePublication",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateExpiration",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Offre",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "entreprise",
+      "otherEntityRelationshipName": "offres",
+      "relationshipName": "entreprise",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "domaine",
+      "otherEntityRelationshipName": "offres",
+      "relationshipName": "domaines",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "secteur",
+      "otherEntityRelationshipName": "offres",
+      "relationshipName": "secteurs",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "candidature",
+      "otherEntityRelationshipName": "offre",
+      "relationshipName": "candidatures",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

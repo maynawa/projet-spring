@@ -1,0 +1,10 @@
+{
+  "employmentApp": {
+    "Role": {
+      "null": "",
+      "ADMIN": "ADMIN",
+      "CANDIDAT": "CANDIDAT",
+      "ENTREPRISE": "ENTREPRISE"
+    }
+  }
+}

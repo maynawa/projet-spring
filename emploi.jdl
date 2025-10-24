@@ -1,0 +1,101 @@
+// Énumérations
+enum TypeContrat {
+    STAGE,
+    CDD,
+    CDI
+}
+
+enum NiveauEtude {
+    BAC,
+    LICENCE,
+    MASTER,
+    DOCTORAT
+}
+
+enum Role {
+    ADMIN,
+    CANDIDAT,
+    ENTREPRISE
+}
+
+// Entités
+entity Candidat {
+    prenom String required,
+    nom String required,
+    telephone String required,
+    email String required unique maxlength(191),
+    motDePasse String required maxlength(255),
+    role Role required
+}
+
+entity Entreprise {
+    nom String required,
+    adresse String required,
+    region String required,
+    email String required unique maxlength(191),
+    motDePasse String required maxlength(255),
+    role Role required
+}
+
+entity Secteur {
+    nom String required unique
+}
+
+entity Domaine {
+    nom String required unique
+}
+
+entity Offre {
+    titre String required,
+    photo String,
+    contrat TypeContrat required,
+    niveauEtude NiveauEtude,
+    datePublication LocalDate required,
+    dateExpiration LocalDate required
+}
+
+entity PosterCv {
+    cv String required,
+    lettreMotivation String
+}
+
+entity Candidature {
+    cv String required,
+    lettreMotivation String,
+    dateCandidature LocalDate
+}
+
+// Relations Many-to-Many
+relationship ManyToMany {
+    // Une entreprise travaille sur plusieurs domaines et un domaine concerne plusieurs entreprises
+    Entreprise{domaines} to Domaine{entreprises},
+
+    // Une entreprise travaille sur plusieurs secteurs et un secteur concerne plusieurs entreprises
+    Entreprise{secteurs} to Secteur{entreprises},
+
+    // Une offre concerne plusieurs domaines et un domaine concerne plusieurs offres
+    Offre{domaines required} to Domaine{offres},
+
+    // Une offre concerne plusieurs secteurs et un secteur concerne plusieurs offres
+    Offre{secteurs required} to Secteur{offres},
+}
+
+// Relations Many-to-One
+relationship ManyToOne {
+    Offre{entreprise required} to Entreprise{offres},
+    Candidature{offre required} to Offre{candidatures},
+    Candidature{candidat required} to Candidat{candidatures},
+    Candidature{entreprise required} to Entreprise{candidaturesRecues},
+    PosterCv{domaine required} to Domaine{postes}
+    PosterCv{candidat required} to Candidat{cvPostes}
+}
+
+// Options de pagination
+paginate Candidat, Entreprise, Offre, Candidature with pagination
+paginate Secteur, Domaine, PosterCv with infinite-scroll
+
+// Options de service
+service all with serviceImpl
+
+// Options DTO
+dto * with mapstruct

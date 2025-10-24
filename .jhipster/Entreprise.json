@@ -1,0 +1,76 @@
+{
+  "annotations": {
+    "changelogDate": "20250803154128"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "adresse",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "region",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "191"
+    },
+    {
+      "fieldName": "motDePasse",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "role",
+      "fieldType": "Role",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ADMIN,CANDIDAT,ENTREPRISE"
+    }
+  ],
+  "name": "Entreprise",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "domaine",
+      "otherEntityRelationshipName": "entreprises",
+      "relationshipName": "domaines",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "secteur",
+      "otherEntityRelationshipName": "entreprises",
+      "relationshipName": "secteurs",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "offre",
+      "otherEntityRelationshipName": "entreprise",
+      "relationshipName": "offres",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "candidature",
+      "otherEntityRelationshipName": "entreprise",
+      "relationshipName": "candidaturesRecues",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

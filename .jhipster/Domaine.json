@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20250803154130"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    }
+  ],
+  "name": "Domaine",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "posterCv",
+      "otherEntityRelationshipName": "domaine",
+      "relationshipName": "postes",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "entreprise",
+      "otherEntityRelationshipName": "domaines",
+      "relationshipName": "entreprises",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "offre",
+      "otherEntityRelationshipName": "domaines",
+      "relationshipName": "offres",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

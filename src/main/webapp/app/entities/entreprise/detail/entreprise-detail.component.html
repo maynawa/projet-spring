@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (entreprise(); as entrepriseRef) {
+      <div>
+        <h2 data-cy="entrepriseDetailsHeading"><span jhiTranslate="employmentApp.entreprise.detail.title">Entreprise</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.nom">Nom</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.adresse">Adresse</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.adresse }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.region">Region</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.region }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.email">Email</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.motDePasse">Mot De Passe</span></dt>
+          <dd>
+            <span>{{ entrepriseRef.motDePasse }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.role">Role</span></dt>
+          <dd>
+            <span [jhiTranslate]="'employmentApp.Role.' + (entrepriseRef.role ?? 'null')">{{
+              { null: '', ADMIN: 'ADMIN', CANDIDAT: 'CANDIDAT', ENTREPRISE: 'ENTREPRISE' }[entrepriseRef.role ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.domaines">Domaines</span></dt>
+          <dd>
+            @for (domaines of entrepriseRef.domaines; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/domaine', domaines.id, 'view']">{{ domaines?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="employmentApp.entreprise.secteurs">Secteurs</span></dt>
+          <dd>
+            @for (secteurs of entrepriseRef.secteurs; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/secteur', secteurs.id, 'view']">{{ secteurs?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/entreprise', entrepriseRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
